@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uni - las dominicadas - Red Universitaria</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color:#f0f2f5;
+}
+
+header{
+    background-color:#1e3a8a;
+    color:white;
+    padding:15px;
+    text-align:center;
+}
+
+nav{
+    background-color:#2563eb;
+    padding:10px;
+    text-align:center;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    font-weight:bold;
+}
+
+.container{
+    display:flex;
+    margin:20px;
+    gap:20px;
+}
+
+.sidebar{
+    width:20%;
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.main{
+    width:55%;
+}
+
+.rightbar{
+    width:25%;
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.card{
+    background:white;
+    padding:15px;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+button{
+    background-color:#2563eb;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background-color:#1e40af;
+}
+
+textarea{
+    width:100%;
+    height:80px;
+    border-radius:8px;
+    padding:8px;
+}
+
+footer{
+    background-color:#1e3a8a;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>UniLink 🎓</h1>
+    <p>Red Social Universitaria</p>
+</header>
+
+<nav>
+    <a href="#">Inicio</a>
+    <a href="#">Perfil</a>
+    <a href="#">Grupos</a>
+    <a href="#">Chat</a>
+    <a href="#">Eventos</a>
+    <a href="#">Soporte y ayuda</a>
+
+</nav>
+
+<div class="container">
+
+    <!-- Sidebar izquierda -->
+    <div class="sidebar">
+        <h3>Mi Perfil</h3>
+        <p><strong>Nombre:</strong> Evan Alcántara</p>
+        <p><strong>Carrera:</strong> Ingeniería</p>
+        <p><strong>Universidad:</strong> Universidad Tecmilenio</p>
+        <p><strong>Intereses:</strong> Tecnología, Matemáticas, Proyectos, Salud Mental y más 📚</p>
+    </div>
+
+    <!-- Sección principal -->
+    <div class="main">
+
+        <div class="card">
+            <h3>Crear Publicación</h3>
+            <textarea placeholder="¿Qué estás pensando?"></textarea>
+            <br><br>
+            <button onclick="publicar()">Publicar</button>
+
+        </div>
+
+        <div class="card">
+            <h3>Publicaciones Recientes</h3>
+            <p><strong>María:</strong> ¿Alguien tiene los apuntes de cálculo? 📘</p>
+            <button>👍 Me gusta</button>
+            <button>💬 Comentar</button>
+        </div>
+
+        <div class="card">
+            <p><strong>Carlos:</strong> Mañana hay examen de Expresión Musical 😱 ¿Están listos?</p>
+            <button>👍 Me gusta</button>
+            <button>💬 Comentar</button>
+        </div>
+
+        <div class="card">
+            <p><strong>Ana:</strong> Nuevo evento de programación este viernes (Mictlan) 💻✨</p>
+            <button>👍 Me gusta</button>
+            <button>💬 Comentar</button>
+        </div>
+
+	<div class="card">
+            <p><strong>Javier:</strong> ¿Álguien hizo la actividad de Habilidades y Valores VI? ✨</p>
+            <button>👍 Me gusta</button>
+            <button>💬 Comentar</button>
+        </div>
+	<div class="card">
+            <p><strong>Ana:</strong> Aún me sobra 1 rol, ¿álguien quiere? ✨</p>
+            <button>👍 Me gusta</button>
+            <button>💬 Comentar</button>
+        </div>
+
+
+    </div>
+
+    <!-- Sidebar derecha -->
+    <div class="rightbar">
+        <h3>Grupos Destacados</h3>
+        <ul>
+            <li>Ingeniería 2026</li>
+            <li>Grupo de Matemáticas</li>
+            <li>Club de Robótica 🤖</li>
+        </ul>
+
+        <h3>Ventajas</h3>
+        <ul>
+            <li>Conecta estudiantes</li>
+            <li>Comparte recursos académicos</li>
+            <li>Organiza proyectos</li>
+ 	    <li>Ayuda Terapéutica </li>
+	    <li>Reuniones creativas </li>
+        </ul>
+
+        <h3>Desventajas</h3>
+        <ul>
+            <li>Puede distraer</li>
+            <li>Riesgo de desinformación</li>
+            <li>Dependencia digital</li>
+        </ul>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 UniLink - Plataforma exclusiva para redes universitarias
+</footer>
+
+<script>
+function publicar() {
+    let texto = document.querySelector("textarea").value;
+    if(texto !== ""){
+        let nuevaPublicacion = document.createElement("div");
+        nuevaPublicacion.className = "card";
+        nuevaPublicacion.innerHTML = "<strong>Tú:</strong> " + texto;
+        document.querySelector(".main").appendChild(nuevaPublicacion);
+        document.querySelector("textarea").value = "";
+    }
+}
+</script>
+
+</body>
+</html>
